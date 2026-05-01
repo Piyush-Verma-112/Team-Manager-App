@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+<div class="container">
+
+<h2>Task Manager</h2>
+
+<!-- CREATE TASK -->
+<div class="card">
+<form method="post" action="/tasks">
+    <input type="text" name="title" placeholder="Task title" required/>
+
+    <select name="projectId">
+        <option th:each="p : ${projects}"
+                th:value="${p.id}"
+                th:text="${p.name}">
+        </option>
+    </select>
+
+    <button type="submit">+ Add Task</button>
+</form>
+</div>
+
+<!-- TASK LIST -->
+<div th:each="t : ${tasks}" class="card">
+
+    <h4 th:text="${t.title}"></h4>
+
+    <span th:classappend="${t.status == 'TODO'} ? 'status todo' :
+                         (${t.status == 'IN_PROGRESS'} ? 'status inprogress' :
+                         'status completed')"
+          th:text="${t.status}">
+    </span>
+
+    <form th:action="@{/tasks/updateStatus/{id}(id=${t.id})}" method="get" style="margin-top:10px;">
+        <select name="status">
+            <option value="TODO">Todo</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="COMPLETED">Done</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+
+</div>
+
+<a href="/dashboard">← Back</a>
+
+</div>
+</body>
+</html>

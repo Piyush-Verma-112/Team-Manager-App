@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <h2>Team Manager Dashboard</h2>
+
+        <div class="nav">
+            <a href="/projects">Projects</a>
+            <a href="/tasks">Tasks</a>
+
+            <form method="post" action="/logout" class="logout-form">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid">
+
+        <div class="card stat blue">
+            <h3>Total Tasks</h3>
+            <h1 th:text="${totalTasks}">0</h1>
+        </div>
+
+        <div class="card stat green">
+            <h3>Completed</h3>
+            <h1 th:text="${completedTasks}">0</h1>
+        </div>
+
+        <div class="card stat orange">
+            <h3>Pending</h3>
+            <h1 th:text="${pendingTasks}">0</h1>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
